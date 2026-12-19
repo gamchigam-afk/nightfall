@@ -1,404 +1,316 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="NIGHTFALL — Windows 시스템 모니터링과 로컬 AI 어시스턴트 플랫폼.">
-  <title>NIGHTFALL — 공식 포털</title>
-  <style>
-    :root {
-      --bg: #f7f8fa;
-      --surface: #ffffff;
-      --surface-2: #f0f2f5;
-      --text: #17191d;
-      --muted: #69717d;
-      --line: #e3e6eb;
-      --accent: #315efb;
-      --accent-soft: #edf1ff;
-      --green: #16845b;
-      --shadow: 0 18px 50px rgba(20, 28, 45, .07);
-      --radius: 22px;
-      --max: 1120px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background: var(--bg);
-      font-family: Inter, Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-      letter-spacing: -.018em;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(247,248,250,.86);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(227,230,235,.85);
-    }
-    .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .11em; }
-    .brand-mark {
-      width: 31px; height: 31px; display: grid; place-items: center;
-      border-radius: 10px; color: white; background: #17191d;
-      font-size: 13px; letter-spacing: 0;
-    }
-    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 13px; font-weight: 650; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta, .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 1px solid var(--text); background: var(--text); color: #fff;
-      border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 750;
-      transition: transform .2s, background .2s, box-shadow .2s;
-      cursor: pointer;
-    }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(20,25,35,.14); }
-    .button.secondary { color: var(--text); background: white; border-color: var(--line); }
-    .button.blue { background: var(--accent); border-color: var(--accent); }
-    .hero { padding: 104px 0 86px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #e3f4ed; }
-    h1 { margin: 22px 0 18px; font-size: clamp(48px, 8vw, 88px); line-height: .99; letter-spacing: -.075em; font-weight: 850; }
-    h1 span { color: #a4aab4; }
-    .hero-copy { max-width: 590px; color: var(--muted); font-size: clamp(15px, 2vw, 18px); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 46px; color: var(--muted); font-size: 12px; }
-    .hero-meta strong { color: var(--text); margin-right: 5px; }
-    .release-panel {
-      margin-top: 30px; padding: 25px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
-    }
-    .release-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .13em; }
-    .release-title { margin: 5px 0 3px; font-size: 23px; font-weight: 800; letter-spacing: -.045em; }
-    .release-desc { color: var(--muted); font-size: 13px; }
-    .version { display: inline-flex; padding: 5px 9px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; vertical-align: 4px; margin-left: 6px; }
-    section { padding: 76px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 28px; }
-    .section-kicker { color: var(--accent); font-size: 11px; font-weight: 850; letter-spacing: .16em; }
-    h2 { margin: 8px 0 0; font-size: clamp(30px, 4vw, 43px); line-height: 1.13; letter-spacing: -.06em; }
-    .section-intro { max-width: 430px; color: var(--muted); font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .feature, .doc-card, .requirement, .faq-item {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 23px;
-    }
-    .feature-icon {
-      width: 39px; height: 39px; display: grid; place-items: center;
-      border-radius: 12px; background: var(--surface-2); color: #303844; font-size: 17px; margin-bottom: 20px;
-    }
-    .feature h3, .doc-card h3, .requirement h3 { margin: 0 0 7px; font-size: 16px; letter-spacing: -.035em; }
-    .feature p, .doc-card p, .requirement p { margin: 0; color: var(--muted); font-size: 13px; }
-    .feature small { display: block; margin-top: 16px; color: #8a929e; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
-    .soft-band { background: #eef0f4; }
-    .download-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 17px; align-items: stretch; }
-    .download-main { background: #17191d; color: white; border-radius: var(--radius); padding: 32px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; }
-    .download-main .section-kicker { color: #9eafff; }
-    .download-main h3 { margin: 12px 0 7px; font-size: 30px; letter-spacing: -.055em; }
-    .download-main p { max-width: 470px; color: #aeb4bf; font-size: 13px; }
-    .download-main .button { align-self: flex-start; background: white; border-color: white; color: #17191d; margin-top: 16px; }
-    .download-side { display: grid; gap: 12px; }
-    .mini-card { background: white; border: 1px solid var(--line); border-radius: 17px; padding: 20px; }
-    .mini-card strong { display: block; font-size: 14px; margin-bottom: 5px; }
-    .mini-card span { color: var(--muted); font-size: 12px; }
-    .steps { counter-reset: step; display: grid; gap: 12px; }
-    .step { display: grid; grid-template-columns: 38px 1fr; gap: 14px; padding: 18px; background: white; border: 1px solid var(--line); border-radius: 15px; }
-    .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--accent); font-size: 12px; font-weight: 850; padding-top: 2px; }
-    .step strong { display: block; font-size: 14px; }
-    .step p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-    code, pre { font-family: "Cascadia Code", Consolas, monospace; }
-    code { background: #eef0f4; padding: 2px 6px; border-radius: 5px; font-size: .92em; }
-    .command { margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #20242c; color: #e8ebf1; padding: 11px 13px; border-radius: 9px; font-size: 12px; }
-    .copy { border: 0; color: #c6d0ff; background: transparent; cursor: pointer; font-size: 11px; font-weight: 800; }
-    .requirements { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
-    .req-tag { color: var(--green); font-size: 10px; font-weight: 850; letter-spacing: .1em; }
-    .req-tag.optional { color: #8b6a20; }
-    .timeline { border-top: 1px solid var(--line); }
-    .release-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: start; }
-    .release-row time { color: var(--muted); font-size: 12px; }
-    .release-row strong { font-size: 14px; }
-    .release-row p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-    .status { color: var(--green); font-size: 10px; font-weight: 850; }
-    .docs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
-    .doc-card { display: block; transition: transform .2s, border-color .2s; }
-    .doc-card:hover { transform: translateY(-3px); border-color: #b8c5ff; }
-    .doc-card .arrow { display: block; margin-top: 17px; color: var(--accent); font-size: 12px; font-weight: 800; }
-    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .faq-item h3 { margin: 0 0 7px; font-size: 14px; }
-    .faq-item p { margin: 0; color: var(--muted); font-size: 12px; }
-    footer { padding: 30px 0 42px; border-top: 1px solid var(--line); }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
-    .footer-brand { color: var(--text); font-weight: 850; letter-spacing: .12em; }
-    .notice { margin-top: 16px; color: #858d99; font-size: 11px; }
-    @media (max-width: 760px) {
-      .nav { height: 64px; }
-      .nav-links { display: none; }
-      .hero { padding: 76px 0 60px; }
-      .release-panel { grid-template-columns: 1fr; }
-      .release-panel .button { justify-self: start; }
-      section { padding: 58px 0; }
-      .section-head { display: block; }
-      .section-intro { margin-top: 13px; }
-      .grid, .docs-grid { grid-template-columns: 1fr; }
-      .download-layout { grid-template-columns: 1fr; }
-      .requirements, .faq { grid-template-columns: 1fr; }
-      .release-row { grid-template-columns: 1fr auto; gap: 5px 12px; }
-      .release-row time { grid-column: 1 / -1; }
-      .footer-inner { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="NIGHTFALL — Windows 시스템 모니터링과 로컬 AI 어시스턴트 플랫폼.">
+<title>NIGHTFALL — 공식 포털</title>
+<style>
+:root {
+--bg:#f7f8fa;--surface:#fff;--surface-2:#f0f2f5;
+--text:#17191d;--muted:#69717d;--line:#e3e6eb;
+--accent:#315efb;--accent-soft:#edf1ff;
+--green:#16845b;--shadow:0 18px 50px rgba(20,28,45,.07);
+--radius:22px;--max:1120px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;color:var(--text);background:var(--bg);
+font-family:Inter,Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+line-height:1.65;letter-spacing:-.018em}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(247,248,250,.86);
+backdrop-filter:blur(16px);border-bottom:1px solid rgba(227,230,235,.85)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.11em}
+.brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;color:white;background:#17191d;font-size:13px;letter-spacing:0}
+.nav-links{display:flex;align-items:center;gap:27px;color:var(--muted);font-size:13px;font-weight:650}
+.nav-links a:hover{color:var(--text)}
+.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--text);background:var(--text);color:#fff;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:750;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer}
+.nav-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(20,25,35,.14)}
+.button.secondary{color:var(--text);background:white;border-color:var(--line)}
+.button.blue{background:var(--accent);border-color:var(--accent)}
+.hero{padding:104px 0 86px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #e3f4ed}
+h1{margin:22px 0 18px;font-size:clamp(48px,8vw,88px);line-height:.99;letter-spacing:-.075em;font-weight:850}
+h1 span{color:#a4aab4}
+.hero-copy{max-width:590px;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:46px;color:var(--muted);font-size:12px}
+.hero-meta strong{color:var(--text);margin-right:5px}
+.release-panel{margin-top:30px;padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.release-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.13em}
+.release-title{margin:5px 0 3px;font-size:23px;font-weight:800;letter-spacing:-.045em}
+.release-desc{color:var(--muted);font-size:13px}
+.version{display:inline-flex;padding:5px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;vertical-align:4px;margin-left:6px}
+section{padding:76px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}
+.section-kicker{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.16em}
+h2{margin:8px 0 0;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.06em}
+.section-intro{max-width:430px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature,.doc-card,.requirement,.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:23px}
+.feature-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--surface-2);color:#303844;font-size:17px;margin-bottom:20px}
+.feature h3,.doc-card h3,.requirement h3{margin:0 0 7px;font-size:16px;letter-spacing:-.035em}
+.feature p,.doc-card p,.requirement p{margin:0;color:var(--muted);font-size:13px}
+.feature small{display:block;margin-top:16px;color:#8a929e;font-size:10px;font-weight:800;letter-spacing:.1em}
+.soft-band{background:#eef0f4}
+.download-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:17px;align-items:stretch}
+.download-main{background:#17191d;color:white;border-radius:var(--radius);padding:32px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.download-main .section-kicker{color:#9eafff}
+.download-main h3{margin:12px 0 7px;font-size:30px;letter-spacing:-.055em}
+.download-main p{max-width:470px;color:#aeb4bf;font-size:13px}
+.download-main .button{align-self:flex-start;background:white;border-color:white;color:#17191d;margin-top:12px}
+.download-main .button.secondary-download{background:transparent;color:white;border-color:#626975}
+.download-side{display:grid;gap:12px}
+.mini-card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px}
+.mini-card strong{display:block;font-size:14px;margin-bottom:5px}
+.mini-card span{color:var(--muted);font-size:12px}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:18px;background:white;border:1px solid var(--line);border-radius:15px}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent);font-size:12px;font-weight:850;padding-top:2px}
+.step strong{display:block;font-size:14px}
+.step p{margin:4px 0 0;color:var(--muted);font-size:12px}
+code,pre{font-family:"Cascadia Code",Consolas,monospace}
+code{background:#eef0f4;padding:2px 6px;border-radius:5px;font-size:.92em}
+.command{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#20242c;color:#e8ebf1;padding:11px 13px;border-radius:9px;font-size:12px}
+.copy{border:0;color:#c6d0ff;background:transparent;cursor:pointer;font-size:11px;font-weight:800}
+.requirements{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.req-tag{color:var(--green);font-size:10px;font-weight:850;letter-spacing:.1em}
+.req-tag.optional{color:#8b6a20}
+.timeline{border-top:1px solid var(--line)}
+.release-row{display:grid;grid-template-columns:110px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.release-row time{color:var(--muted);font-size:12px}
+.release-row strong{font-size:14px}
+.release-row p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.status{color:var(--green);font-size:10px;font-weight:850}
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.doc-card{display:block;transition:transform .2s,border-color .2s}
+.doc-card:hover{transform:translateY(-3px);border-color:#b8c5ff}
+.doc-card .arrow{display:block;margin-top:17px;color:var(--accent);font-size:12px;font-weight:800}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq-item h3{margin:0 0 7px;font-size:14px}
+.faq-item p{margin:0;color:var(--muted);font-size:12px}
+footer{padding:30px 0 42px;border-top:1px solid var(--line)}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}
+.footer-brand{color:var(--text);font-weight:850;letter-spacing:.12em}
+.notice{margin-top:16px;color:#858d99;font-size:11px}
+@media(max-width:760px){
+.nav{height:64px}.nav-links{display:none}.hero{padding:76px 0 60px}
+.release-panel{grid-template-columns:1fr}.release-panel .button{justify-self:start}
+section{padding:58px 0}.section-head{display:block}.section-intro{margin-top:13px}
+.grid,.docs-grid{grid-template-columns:1fr}.download-layout{grid-template-columns:1fr}
+.requirements,.faq{grid-template-columns:1fr}
+.release-row{grid-template-columns:1fr auto;gap:5px 12px}
+.release-row time{grid-column:1/-1}.footer-inner{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="NIGHTFALL 홈">
-        <span class="brand-mark">N</span><span>NIGHTFALL</span>
-      </a>
-      <nav class="nav-links" aria-label="주 메뉴">
-        <a href="#features">기능</a>
-        <a href="#download">다운로드</a>
-        <a href="#guide">설치 안내</a>
-        <a href="#script-security">실행 차단</a>
-        <a href="#changelog">업데이트</a>
-        <a href="#docs">문서</a>
-      </nav>
-      <a class="nav-cta" href="#download">다운로드 <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+<header class="topbar">
+<div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">N</span><span>NIGHTFALL</span></a>
+<nav class="nav-links">
+<a href="#features">기능</a><a href="#download">다운로드</a>
+<a href="#guide">설치 안내</a><a href="#script-security">실행 차단</a>
+<a href="#changelog">업데이트</a><a href="#docs">문서</a>
+</nav>
+<a class="nav-cta" href="#download">다운로드 ↗</a>
+</div>
+</header>
 
-  <main>
-    <div class="wrap" id="home">
-      <section class="hero">
-        <div class="eyebrow"><span class="dot"></span> WINDOWS SYSTEM PLATFORM</div>
-        <h1>더 깊게 보고,<br><span>정확하게 관리하다.</span></h1>
-        <p class="hero-copy">
-          NIGHTFALL은 Windows 시스템 정보를 한곳에서 확인하고,
-          로컬 AI 어시스턴트 ORACLE과 함께 활용할 수 있도록 설계된 개인용 시스템 도구입니다.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#download">NIGHTFALL 다운로드 <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="#features">기능 살펴보기</a>
-        </div>
-        <div class="hero-meta">
-          <span><strong>VERSION</strong> 3.2 REVENGE</span>
-          <span><strong>PLATFORM</strong> Windows</span>
-          <span><strong>EDITION</strong> Personal</span>
-        </div>
-        <div class="release-panel">
-          <div>
-            <div class="release-label">LATEST RELEASE <span class="version">3.2</span></div>
-            <div class="release-title">NIGHTFALL 3.2 — REVENGE</div>
-            <div class="release-desc">PowerShell 기반 시스템 모니터링 도구 · Windows PowerShell 5.1 호환 목표</div>
-          </div>
-          <a class="button blue" href="#download">릴리스 정보 보기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </div>
+<main>
+<div class="wrap" id="home">
+<section class="hero">
+<div class="eyebrow"><span class="dot"></span> WINDOWS SYSTEM PLATFORM</div>
+<h1>더 깊게 보고,<br><span>정확하게 관리하다.</span></h1>
+<p class="hero-copy">NIGHTFALL은 Windows 시스템 정보를 한곳에서 확인하고, 로컬 AI 어시스턴트 ORACLE과 함께 활용할 수 있도록 설계된 개인용 시스템 도구입니다.</p>
+<div class="hero-actions">
+<a class="button" href="#download">NIGHTFALL 다운로드 ↓</a>
+<a class="button secondary" href="#features">기능 살펴보기</a>
+</div>
+<div class="hero-meta">
+<span><strong>VERSION</strong> 3.2 REVENGE</span>
+<span><strong>PLATFORM</strong> Windows</span>
+<span><strong>EDITION</strong> Personal</span>
+</div>
+<div class="release-panel">
+<div>
+<div class="release-label">LATEST RELEASE <span class="version">3.2</span></div>
+<div class="release-title">NIGHTFALL 3.2 — REVENGE</div>
+<div class="release-desc">PowerShell 기반 시스템 모니터링 도구 · Windows PowerShell 5.1 호환 목표</div>
+</div>
+<a class="button blue" href="#download">릴리스 정보 보기 ↗</a>
+</div>
+</section>
+</div>
 
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">01 / FEATURES</div><h2>필요한 정보를,<br>한 화면에서.</h2></div>
-          <p class="section-intro">복잡한 시스템 정보를 보기 쉽게 정리하고, 필요할 때 로컬 AI와 하드웨어 센서 연동 기능을 더할 수 있습니다.</p>
-        </div>
-        <div class="grid">
-          <article class="feature">
-            <div class="feature-icon">▦</div>
-            <h3>시스템 모니터링</h3>
-            <p>Windows 환경의 주요 시스템 상태와 하드웨어 정보를 확인합니다.</p>
-            <small>CORE MODULE</small>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">⌁</div>
-            <h3>네트워크 분석</h3>
-            <p>네트워크 연결 및 관련 정보를 점검하고 상태를 파악하는 데 도움을 줍니다.</p>
-            <small>NETWORK TOOLS</small>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">◉</div>
-            <h3>ORACLE 로컬 AI</h3>
-            <p>Ollama와 로컬 모델을 연결해 NIGHTFALL에서 AI 어시스턴트를 활용합니다.</p>
-            <small>OPTIONAL AI MODULE</small>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">⌁</div>
-            <h3>하드웨어 센서</h3>
-            <p>LibreHardwareMonitor 연동으로 지원되는 온도 등 센서 데이터를 표시합니다.</p>
-            <small>OPTIONAL SENSOR</small>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">▤</div>
-            <h3>로그 및 진단</h3>
-            <p>실행 중 확인된 정보를 기록하고 문제 상황을 점검할 수 있도록 구성합니다.</p>
-            <small>DIAGNOSTICS</small>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">⌘</div>
-            <h3>PowerShell 기반</h3>
-            <p>Windows PowerShell 환경에서 실행하는 가벼운 스크립트형 도구입니다.</p>
-            <small>WINDOWS NATIVE</small>
-          </article>
-        </div>
-      </div>
-    </section>
+<section id="features">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">01 / FEATURES</div><h2>필요한 정보를,<br>한 화면에서.</h2></div>
+<p class="section-intro">복잡한 시스템 정보를 보기 쉽게 정리하고, 필요할 때 로컬 AI와 하드웨어 센서 연동 기능을 더할 수 있습니다.</p>
+</div>
+<div class="grid">
+<article class="feature"><div class="feature-icon">▦</div><h3>시스템 모니터링</h3><p>Windows 환경의 주요 시스템 상태와 하드웨어 정보를 확인합니다.</p><small>CORE MODULE</small></article>
+<article class="feature"><div class="feature-icon">⌁</div><h3>네트워크 분석</h3><p>네트워크 연결 및 관련 정보를 점검하고 상태를 파악하는 데 도움을 줍니다.</p><small>NETWORK TOOLS</small></article>
+<article class="feature"><div class="feature-icon">◉</div><h3>ORACLE 로컬 AI</h3><p>Ollama와 로컬 모델을 연결해 NIGHTFALL에서 AI 어시스턴트를 활용합니다.</p><small>OPTIONAL AI MODULE</small></article>
+<article class="feature"><div class="feature-icon">⌁</div><h3>하드웨어 센서</h3><p>LibreHardwareMonitor 연동으로 지원되는 온도 등 센서 데이터를 표시합니다.</p><small>OPTIONAL SENSOR</small></article>
+<article class="feature"><div class="feature-icon">▤</div><h3>로그 및 진단</h3><p>실행 중 확인된 정보를 기록하고 문제 상황을 점검할 수 있도록 구성합니다.</p><small>DIAGNOSTICS</small></article>
+<article class="feature"><div class="feature-icon">⌘</div><h3>PowerShell 기반</h3><p>Windows PowerShell 환경에서 실행하는 가벼운 스크립트형 도구입니다.</p><small>WINDOWS NATIVE</small></article>
+</div>
+</div>
+</section>
 
-    <section class="soft-band" id="download">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">02 / DOWNLOAD</div><h2>NIGHTFALL을<br>시작해 보세요.</h2></div>
-          <p class="section-intro">현재 페이지는 NIGHTFALL 3.2 공개 배포를 위한 포털 초안입니다. 실제 배포 파일과 저장소 주소는 공개 전에 연결해야 합니다.</p>
-        </div>
-        <div class="download-layout">
-          <div class="download-main">
-            <div>
-              <div class="section-kicker">CURRENT VERSION · 3.2</div>
-              <h3>NIGHTFALL 3.2<br>REVENGE</h3>
-              <p>Windows용 메인 PowerShell 스크립트입니다. 다운로드 후 설치 안내에 따라 실행하세요.</p>
-            </div>
-            <!-- 배포 시 nightfall-3.2.ps1 파일을 이 HTML과 같은 폴더에 업로드하세요. -->
-            <a class="button" href="./nightfall-3.2.ps1" download>스크립트 다운로드 <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="download-side">
-            <div class="mini-card"><strong>기본 실행</strong><span>Windows 10/11에 기본 포함된 Windows PowerShell 5.1을 사용할 수 있습니다.</span></div>
-            <div class="mini-card"><strong>ORACLE 사용</strong><span>Ollama와 지원되는 로컬 AI 모델을 별도로 설치해야 합니다.</span></div>
-            <div class="mini-card"><strong>센서 정보 사용</strong><span>LibreHardwareMonitor 실행 및 데이터 서버 설정이 필요할 수 있습니다.</span></div>
-          </div>
-        </div>
-        <p class="notice">※ 이 페이지는 배포용 템플릿입니다. 실제 다운로드를 활성화하려면 nightfall-3.2.ps1 파일을 같은 경로에 게시해야 합니다.</p>
-      </div>
-    </section>
+<section class="soft-band" id="download">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">02 / DOWNLOAD</div><h2>NIGHTFALL을<br>시작해 보세요.</h2></div>
+<p class="section-intro">NIGHTFALL 3.2 공개 배포 파일입니다. 전체 패키지 또는 개별 스크립트를 선택하세요.</p>
+</div>
+<div class="download-layout">
+<div class="download-main">
+<div>
+<div class="section-kicker">CURRENT VERSION · 3.2</div>
+<h3>NIGHTFALL 3.2<br>REVENGE</h3>
+<p>전체 패키지에는 홈페이지, PowerShell 스크립트, 실행 도구와 설치 안내가 포함됩니다.</p>
+</div>
+<a class="button" href="./NIGHTFALL-3.2-PUBLIC-PACKAGE.zip" download="NIGHTFALL-3.2-PUBLIC-PACKAGE.zip">전체 패키지 다운로드 ↓</a>
+<a class="button secondary-download" href="./nightfall-3.2.ps1" download="nightfall-3.2.ps1">스크립트만 다운로드 ↓</a>
+<a class="button secondary-download" href="./NIGHTFALL-START.bat" download="NIGHTFALL-START.bat">실행 도구 다운로드 ↓</a>
+</div>
+<div class="download-side">
+<div class="mini-card"><strong>기본 실행</strong><span>Windows 10/11에 기본 포함된 Windows PowerShell 5.1을 사용할 수 있습니다.</span></div>
+<div class="mini-card"><strong>ORACLE 사용</strong><span>Ollama와 지원되는 로컬 AI 모델을 별도로 설치해야 합니다.</span></div>
+<div class="mini-card"><strong>센서 정보 사용</strong><span>LibreHardwareMonitor 실행 및 데이터 서버 설정이 필요할 수 있습니다.</span></div>
+</div>
+</div>
+<p class="notice">※ 다운로드 파일과 이 HTML을 같은 폴더에 게시해야 합니다. 브라우저에서 직접 PowerShell을 실행할 수는 없습니다.</p>
+</div>
+</section>
 
-    <section id="guide">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">03 / QUICK START</div><h2>설치는 간단하게.</h2></div>
-          <p class="section-intro">기본 기능과 선택 기능을 구분해 설치하면 불필요한 프로그램을 설치하지 않아도 됩니다.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><div><strong>스크립트 받기</strong><p>위 다운로드 영역에서 <code>nightfall-3.2.ps1</code>을 받습니다.</p></div></div>
-          <div class="step"><div><strong>PowerShell에서 실행</strong><p>다운로드한 파일이 있는 폴더에서 PowerShell을 열고 실행합니다.</p><div class="command"><code>.\nightfall-3.2.ps1</code><button class="copy" data-copy=".\nightfall-3.2.ps1">복사</button></div></div></div>
-          <div class="step"><div><strong>ORACLE이 필요하다면 Ollama 설치</strong><p>Ollama 설치 후 사용할 모델을 내려받습니다. 아래 명령은 예시 모델 기준입니다.</p><div class="command"><code>ollama pull gemma3:4b</code><button class="copy" data-copy="ollama pull gemma3:4b">복사</button></div></div></div>
-          <div class="step"><div><strong>선택 기능 연결</strong><p>온도 등 센서 정보가 필요하면 LibreHardwareMonitor를 실행하고 NIGHTFALL에서 사용하는 데이터 서버 설정을 확인합니다.</p></div></div>
-        </div>
-      </div>
-    </section>
+<section id="guide">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">03 / QUICK START</div><h2>설치는 간단하게.</h2></div>
+<p class="section-intro">기본 기능과 선택 기능을 구분해 설치하면 불필요한 프로그램을 설치하지 않아도 됩니다.</p>
+</div>
+<div class="steps">
+<div class="step"><div><strong>패키지 다운로드</strong><p>다운로드 영역에서 전체 ZIP을 받아 압축을 풉니다.</p></div></div>
+<div class="step"><div><strong>실행 도구 실행</strong><p><code>NIGHTFALL-START.bat</code>을 더블클릭합니다. 스크립트와 BAT 파일은 같은 폴더에 있어야 합니다.</p></div></div>
+<div class="step"><div><strong>ORACLE이 필요하다면 Ollama 설치</strong><p>Ollama 설치 후 사용할 모델을 내려받습니다.</p><div class="command"><code>ollama pull gemma3:4b</code><button class="copy" data-copy="ollama pull gemma3:4b">복사</button></div></div></div>
+<div class="step"><div><strong>선택 기능 연결</strong><p>온도 등 센서 정보가 필요하면 LibreHardwareMonitor를 실행하고 데이터 서버 설정을 확인합니다.</p></div></div>
+</div>
+</div>
+</section>
 
-    <section id="script-security">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">04 / SCRIPT SECURITY</div><h2>실행 차단 안내.</h2></div>
-          <p class="section-intro">인터넷에서 받은 스크립트는 Windows가 실행을 제한할 수 있습니다. 출처를 확인한 뒤 해당 파일만 차단 해제하세요.</p>
-        </div>
-        <div class="feature" style="max-width:760px">
-          <div class="req-tag">파일별 차단 해제 · 권장 방법</div>
-          <h3 style="margin-top:8px">1. 다운로드한 파일의 출처와 내용을 먼저 확인하세요.</h3>
-          <p>공식 배포 경로에서 받은 NIGHTFALL인지 확인한 다음 아래 명령을 실행합니다. 예시는 다운로드 폴더에 파일이 있는 경우입니다.</p>
-          <div class="command"><code>Unblock-File -LiteralPath "$HOME\Downloads\nightfall-3.2.ps1"</code><button class="copy" data-copy='Unblock-File -LiteralPath "$HOME\Downloads\nightfall-3.2.ps1"'>복사</button></div>
-          <h3 style="margin-top:22px">2. 같은 폴더에서 스크립트를 실행하세요.</h3>
-          <div class="command"><code>&amp; "$HOME\Downloads\nightfall-3.2.ps1"</code><button class="copy" data-copy='& "$HOME\Downloads\nightfall-3.2.ps1"'>복사</button></div>
-          <p class="notice">다른 폴더에 저장했다면 경로를 실제 위치로 바꾸세요. <code>Unblock-File</code>은 지정한 파일의 인터넷 출처 차단 표시만 제거하며, 시스템 전체의 실행 정책을 낮추지 않습니다.</p>
-          <p class="notice">계속해서 “디지털 서명이 필요하다”는 오류가 나오면 조직/관리자가 설정한 실행 정책일 수 있습니다. 정책을 무력화하지 말고 배포자에게 서명된 릴리스나 안내를 요청하세요. 출처를 확인하지 않은 스크립트에 대해 실행 정책을 Bypass로 바꾸지 마세요.</p>
-        </div>
-      </div>
-    </section>
+<section id="script-security">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">04 / SCRIPT SECURITY</div><h2>실행 차단 안내.</h2></div>
+<p class="section-intro">인터넷에서 받은 스크립트는 Windows가 실행을 제한할 수 있습니다. 출처를 확인한 뒤 해당 파일만 차단 해제하세요.</p>
+</div>
+<div class="feature" style="max-width:760px">
+<div class="req-tag">파일별 차단 해제 · 권장 방법</div>
+<h3 style="margin-top:8px">1. 다운로드한 파일의 출처와 내용을 먼저 확인하세요.</h3>
+<p>공식 배포 경로에서 받은 NIGHTFALL인지 확인한 다음 아래 명령을 실행합니다.</p>
+<div class="command"><code>Unblock-File -LiteralPath "$HOME\Downloads\nightfall-3.2.ps1"</code><button class="copy" data-copy='Unblock-File -LiteralPath "$HOME\Downloads\nightfall-3.2.ps1"'>복사</button></div>
+<h3 style="margin-top:22px">2. 스크립트를 실행하세요.</h3>
+<div class="command"><code>&amp; "$HOME\Downloads\nightfall-3.2.ps1"</code><button class="copy" data-copy='& "$HOME\Downloads\nightfall-3.2.ps1"'>복사</button></div>
+<p class="notice">다른 폴더에 저장했다면 경로를 실제 위치로 바꾸세요. Unblock-File은 지정한 파일의 인터넷 출처 차단 표시만 제거합니다.</p>
+<p class="notice">AllSigned 정책에서는 서명되지 않은 스크립트가 계속 차단될 수 있습니다. 정책을 무력화하지 말고 서명된 릴리스를 요청하세요.</p>
+</div>
+</div>
+</section>
 
-    <section class="soft-band" id="requirements">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">05 / REQUIREMENTS</div><h2>필요한 환경.</h2></div>
-          <p class="section-intro">모든 사용자가 모든 구성 요소를 설치할 필요는 없습니다. 원하는 기능에 맞춰 준비하세요.</p>
-        </div>
-        <div class="requirements">
-          <article class="requirement"><div class="req-tag">REQUIRED</div><h3>Windows 10 / 11</h3><p>지원되는 Windows PC가 필요합니다.</p></article>
-          <article class="requirement"><div class="req-tag">REQUIRED</div><h3>Windows PowerShell 5.1</h3><p>Windows 10/11에 기본 포함되어 있어 보통 별도 설치가 필요하지 않습니다.</p></article>
-          <article class="requirement"><div class="req-tag optional">OPTIONAL · ORACLE</div><h3>Ollama + AI 모델</h3><p>로컬 AI 기능을 사용할 때 필요합니다. 모델 파일은 Ollama를 통해 별도로 받습니다.</p></article>
-          <article class="requirement"><div class="req-tag optional">OPTIONAL · SENSORS</div><h3>LibreHardwareMonitor</h3><p>CPU 온도 등 센서 데이터 연동 기능을 사용할 때 필요합니다.</p></article>
-        </div>
-      </div>
-    </section>
+<section class="soft-band" id="requirements">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">05 / REQUIREMENTS</div><h2>필요한 환경.</h2></div>
+<p class="section-intro">모든 사용자가 모든 구성 요소를 설치할 필요는 없습니다.</p>
+</div>
+<div class="requirements">
+<article class="requirement"><div class="req-tag">REQUIRED</div><h3>Windows 10 / 11</h3><p>지원되는 Windows PC가 필요합니다.</p></article>
+<article class="requirement"><div class="req-tag">REQUIRED</div><h3>Windows PowerShell 5.1</h3><p>Windows 10/11에 기본 포함되어 있습니다.</p></article>
+<article class="requirement"><div class="req-tag optional">OPTIONAL · ORACLE</div><h3>Ollama + AI 모델</h3><p>로컬 AI 기능을 사용할 때 필요합니다.</p></article>
+<article class="requirement"><div class="req-tag optional">OPTIONAL · SENSORS</div><h3>LibreHardwareMonitor</h3><p>센서 데이터 연동 기능을 사용할 때 필요합니다.</p></article>
+</div>
+</div>
+</section>
 
-    <section id="changelog">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">06 / CHANGELOG</div><h2>업데이트 기록.</h2></div>
-          <p class="section-intro">공개 릴리스가 추가될 때마다 변경 사항과 수정 내역을 이곳에 기록하세요.</p>
-        </div>
-        <div class="timeline">
-          <div class="release-row">
-            <time>현재 공개 예정</time>
-            <div><strong>NIGHTFALL 3.2 — REVENGE</strong><p>현재 소개 중인 버전입니다. 정확한 변경 내역은 3.2 소스 검토 후 확정해야 합니다.</p></div>
-            <span class="status">LATEST</span>
-          </div>
-          <div class="release-row">
-            <time>이전 버전</time>
-            <div><strong>NIGHTFALL 3.0 / 2.x</strong><p>이전 버전의 변경 내역은 검증된 릴리스 정보를 바탕으로 추가할 예정입니다.</p></div>
-            <span class="status" style="color:#8a929e">ARCHIVE</span>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="changelog">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">06 / CHANGELOG</div><h2>업데이트 기록.</h2></div>
+<p class="section-intro">공개 릴리스가 추가될 때마다 변경 사항과 수정 내역을 기록합니다.</p>
+</div>
+<div class="timeline">
+<div class="release-row"><time>현재 공개 예정</time><div><strong>NIGHTFALL 3.2 — REVENGE</strong><p>현재 소개 중인 버전입니다. 정확한 변경 내역은 소스 검토 후 확정해야 합니다.</p></div><span class="status">LATEST</span></div>
+<div class="release-row"><time>이전 버전</time><div><strong>NIGHTFALL 3.0 / 2.x</strong><p>이전 버전의 변경 내역은 검증된 릴리스 정보를 바탕으로 추가할 예정입니다.</p></div><span class="status" style="color:#8a929e">ARCHIVE</span></div>
+</div>
+</div>
+</section>
 
-    <section class="soft-band" id="docs">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">07 / DOCUMENTATION</div><h2>문서와 도움말.</h2></div>
-          <p class="section-intro">처음 사용하는 사람도 설치부터 문제 해결까지 따라갈 수 있도록 문서를 확장해 나가세요.</p>
-        </div>
-        <div class="docs-grid">
-          <a class="doc-card" href="#guide"><h3>설치 가이드</h3><p>필수 환경과 첫 실행 방법을 확인합니다.</p><span class="arrow">가이드 보기 ↗</span></a>
-          <a class="doc-card" href="#script-security"><h3>실행 차단 안내</h3><p>다운로드한 스크립트를 안전하게 확인하고 실행합니다.</p><span class="arrow">안내 보기 ↗</span></a>
-          <a class="doc-card" href="#requirements"><h3>시스템 요구 사항</h3><p>기본 기능과 선택 기능의 준비물을 확인합니다.</p><span class="arrow">요구 사항 보기 ↗</span></a>
-          <a class="doc-card" href="#faq"><h3>자주 묻는 질문</h3><p>실행과 선택 구성 요소에 대한 기본 답변입니다.</p><span class="arrow">FAQ 보기 ↗</span></a>
-        </div>
-      </div>
-    </section>
+<section class="soft-band" id="docs">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">07 / DOCUMENTATION</div><h2>문서와 도움말.</h2></div>
+<p class="section-intro">처음 사용하는 사람도 설치부터 문제 해결까지 따라갈 수 있도록 문서를 제공합니다.</p>
+</div>
+<div class="docs-grid">
+<a class="doc-card" href="#guide"><h3>설치 가이드</h3><p>필수 환경과 첫 실행 방법을 확인합니다.</p><span class="arrow">가이드 보기 ↗</span></a>
+<a class="doc-card" href="#script-security"><h3>실행 차단 안내</h3><p>스크립트를 안전하게 확인하고 실행합니다.</p><span class="arrow">안내 보기 ↗</span></a>
+<a class="doc-card" href="#requirements"><h3>시스템 요구 사항</h3><p>기본 기능과 선택 기능의 준비물을 확인합니다.</p><span class="arrow">요구 사항 보기 ↗</span></a>
+<a class="doc-card" href="#faq"><h3>자주 묻는 질문</h3><p>실행과 선택 구성 요소에 대한 답변입니다.</p><span class="arrow">FAQ 보기 ↗</span></a>
+</div>
+</div>
+</section>
 
-    <section id="faq">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">08 / FAQ</div><h2>자주 묻는 질문.</h2></div>
-        </div>
-        <div class="faq">
-          <article class="faq-item"><h3>Ollama 없이 사용할 수 있나요?</h3><p>ORACLE 기능을 사용하지 않는다면 Ollama는 선택 사항입니다. 기본 기능의 실제 동작 범위는 배포 스크립트 기준으로 안내하세요.</p></article>
-          <article class="faq-item"><h3>LibreHardwareMonitor는 필수인가요?</h3><p>센서 데이터 연동을 위한 선택 구성 요소입니다. 센서 정보가 필요하지 않다면 설치하지 않아도 됩니다.</p></article>
-          <article class="faq-item"><h3>AI 모델도 같이 다운로드되나요?</h3><p>아니요. 모델 파일은 용량이 크므로 Ollama를 통해 사용자가 별도로 내려받는 방식입니다.</p></article>
-          <article class="faq-item"><h3>실행이 차단되면 어떻게 하나요?</h3><p>출처와 파일 무결성을 먼저 확인하세요. 출처를 확인하지 않은 스크립트의 보안 설정을 무작정 낮추지 마세요.</p></article>
-        </div>
-      </div>
-    </section>
-  </main>
+<section id="faq">
+<div class="wrap">
+<div class="section-head">
+<div><div class="section-kicker">08 / FAQ</div><h2>자주 묻는 질문.</h2></div>
+</div>
+<div class="faq">
+<article class="faq-item"><h3>Ollama 없이 사용할 수 있나요?</h3><p>ORACLE 기능을 사용하지 않는다면 Ollama는 선택 사항입니다.</p></article>
+<article class="faq-item"><h3>LibreHardwareMonitor는 필수인가요?</h3><p>센서 데이터 연동을 위한 선택 구성 요소입니다.</p></article>
+<article class="faq-item"><h3>AI 모델도 같이 다운로드되나요?</h3><p>아니요. 모델 파일은 Ollama를 통해 별도로 내려받습니다.</p></article>
+<article class="faq-item"><h3>실행이 차단되면 어떻게 하나요?</h3><p>출처와 파일 무결성을 확인하고 안전한 실행 안내를 따르세요.</p></article>
+</div>
+</div>
+</section>
+</main>
 
-  <footer>
-    <div class="wrap">
-      <div class="footer-inner">
-        <div><div class="footer-brand">NIGHTFALL</div><div>Independent Windows utility project.</div></div>
-        <div>© 2026 Anyway Studio. All rights reserved.</div>
-      </div>
-      <div class="notice">NIGHTFALL은 개인용 소프트웨어 프로젝트입니다. 공개 배포 전 코드, 라이선스, 설치 안내 및 다운로드 파일을 확인하세요.</div>
-    </div>
-  </footer>
+<footer>
+<div class="wrap">
+<div class="footer-inner">
+<div><div class="footer-brand">NIGHTFALL</div><div>Independent Windows utility project.</div></div>
+<div>© 2026 Anyway Studio. All rights reserved.</div>
+</div>
+<div class="notice">NIGHTFALL은 개인용 소프트웨어 프로젝트입니다. 공개 배포 전 코드, 라이선스, 설치 안내 및 다운로드 파일을 확인하세요.</div>
+</div>
+</footer>
 
-  <script>
-    document.querySelectorAll("[data-copy]").forEach((button) => {
-      button.addEventListener("click", async () => {
-        const value = button.getAttribute("data-copy");
-        try {
-          await navigator.clipboard.writeText(value);
-          const old = button.textContent;
-          button.textContent = "복사됨";
-          setTimeout(() => button.textContent = old, 1300);
-        } catch {
-          button.textContent = "복사 실패";
-        }
-      });
-    });
-  </script>
+<script>
+document.querySelectorAll("[data-copy]").forEach(button=>{
+button.addEventListener("click",async()=>{
+const value=button.getAttribute("data-copy");
+try{
+await navigator.clipboard.writeText(value);
+const old=button.textContent;
+button.textContent="복사됨";
+setTimeout(()=>button.textContent=old,1300);
+}catch{
+button.textContent="복사 실패";
+}
+});
+});
+</script>
 </body>
 </html>
